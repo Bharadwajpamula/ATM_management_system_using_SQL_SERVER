@@ -1,0 +1,65 @@
+USE ATM_MANAGEMENT_SYSTEM;
+GO
+
+CREATE TABLE Customers(
+    CustomerID INT IDENTITY(1,1) PRIMARY KEY,
+    FullName VARCHAR(60) NOT NULL,
+    Phone CHAR(10),
+    Email VARCHAR(50),
+    CreatedAt DATETIME2 DEFAULT SYSDATETIME()
+    );
+GO
+
+CREATE TABLE Accounts(
+    AccountID INT PRIMARY KEY,
+    CustomerID INT NOT NULL,
+    AccountNumber VARCHAR(20) NOT NULL,
+    AccountType VARCHAR(20) NOT NULL,
+    Balance DECIMAL(18,2) NOT NULL DEFAULT 0,
+    AccountStatus VARCHAR(20) NOT NULL DEFAULT 'Active',
+    CreatedAt DATETIME2 DEFAULT SYSDATETIME()
+    );
+GO
+
+CREATE TABLE ATM_Cards(
+    CardID INT PRIMARY KEY,
+    AccountID INT NOT NULL,
+    CardNumber VARCHAR(20) NOT NULL,
+    PIN CHAR(4) NOT NULL,
+    ExpiryDate DATE NOT NULL,
+    CardStatus VARCHAR(20) NOT NULL DEFAULT 'Active',
+    FailedAttempts INT NOT NULL DEFAULT 0
+    );
+GO
+
+CREATE TABLE ATM_Machines(
+    ATMID INT IDENTITY(1,1) PRIMARY KEY,
+    ATMCode VARCHAR(20) NOT NULL,
+    Location VARCHAR(150) NOT NULL,
+    CashAvailable DECIMAL(18,2) NOT NULL DEFAULT 0,
+    ATMStatus VARCHAR(20) NOT NULL DEFAULT 'Active'
+    );
+GO
+
+CREATE TABLE Transactions(
+    TransactionID BIGINT IDENTITY(1,1) PRIMARY KEY,
+    AccountID INT NOT NULL,
+    ATMID INT NULL,
+    TransactionType VARCHAR(20) NOT NULL,
+    Amount DECIMAL(18,2) NOT NULL,
+    TransactionDate DATETIME2 DEFAULT SYSDATETIME(),
+    TransactionStatus VARCHAR(20) NOT NULL DEFAULT 'Success',
+    Description VARCHAR(250)
+    );
+GO
+
+CREATE TABLE Transfers(
+    TransferID BIGINT PRIMARY KEY,
+    FromAccountID INT NOT NULL,
+    ToAccountID INT NOT NULL,
+    Amount DECIMAL(18,2) NOT NULL,
+    TransactionID BIGINT NULL,
+    TransferDate DATETIME2 DEFAULT SYSDATETIME()
+    );
+GO
+
